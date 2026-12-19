@@ -3,11 +3,13 @@
 #include <sstream>
 #include <string>
 #include "modules/IrrigationManagement.cpp"
+#include "modules/TaskManagement.cpp"
 using namespace std;
 
 int main() {
 
     IrrigationManagement irrigation;
+    TaskManagement scheduling;
 
     while (true) {
 
@@ -57,7 +59,7 @@ int main() {
                 break;
 
             case 5:
-                cout << "Farm Operations & Scheduling selected.\n";
+                scheduling.menu();
                 break;
 
             case 6:
