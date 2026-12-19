@@ -11,6 +11,9 @@ private:
 
         int id;
         string name;
+        string location;
+        double area = 0;
+        int farmID = 0;
 
         Node* left;
         Node* right;
@@ -27,27 +30,20 @@ private:
 
     Node* root;
 
-    Node* insertNode(Node* current, int id, string name) {
+    Node* insertNode(Node* current, Node* record) {
 
         if (current == nullptr) {
-            return new Node(id, name);
+            return record;
         }
 
-        if (id < current->id) {
-
-            current->left = insertNode(
-                current->left, id, name
-            );
-
+        if (record->id < current->id) {
+            current->left = insertNode(current->left, record);
         }
-        else if (id > current->id) {
-
-            current->right = insertNode(
-                current->right, id, name
-            );
-
+        else if (record->id > current->id) {
+            current->right = insertNode(current->right, record);
         }
         else {
+            delete record;
             cout << "Record ID already exists.\n";
         }
 
@@ -67,6 +63,29 @@ private:
         return searchNode(current->right, id);
     }
 
+    bool hasFields(Node* current, int farmID) {
+
+        if (current == nullptr) {
+            return false;
+        }
+
+        return (current->area > 0 && current->farmID == farmID) ||
+               hasFields(current->left, farmID) ||
+               hasFields(current->right, farmID);
+    }
+
+    void displayRecord(Node* current) {
+
+        cout << "ID: " << current->id << " | Name: " << current->name;
+        if (!current->location.empty()) {
+            cout << " | Location: " << current->location;
+        }
+        if (current->area > 0) {
+            cout << " | Area: " << current->area << " | Farm ID: " << current->farmID;
+        }
+        cout << endl;
+    }
+
     void inorder(Node* current) {
 
         if (current == nullptr) {
@@ -75,8 +94,7 @@ private:
 
         inorder(current->left);
 
-        cout << "ID: " << current->id
-             << " | Name: " << current->name << endl;
+        displayRecord(current);
 
         inorder(current->right);
     }
@@ -127,9 +145,73 @@ public:
         destroyTree(root);
     }
 
+    BST(const BST&) = delete;
+    BST& operator=(const BST&) = delete;
+
     void insert(int id, string name) {
 
-        root = insertNode(root, id, name);
+        root = insertNode(root, new Node(id, name));
+    }
+
+    void insertFarm(int id, string name, string location) {
+        Node* farm = new Node(id, name);
+        farm->location = location;
+        root = insertNode(root, farm);
+    }
+
+    void insertField(int id, string name, double area, int farmID) {
+        Node* field = new Node(id, name);
+        field->area = area;
+        field->farmID = farmID;
+        root = insertNode(root, field);
+    }
+
+    bool contains(int id) {
+        return searchNode(root, id) != nullptr;
+    }
+
+    bool hasFields(int farmID) {
+        return hasFields(root, farmID);
+    }
+
+    bool remove(int id) {
+
+        Node* parent = nullptr;
+        Node* current = root;
+        while (current != nullptr && current->id != id) {
+            parent = current;
+            current = id < current->id ? current->left : current->right;
+        }
+
+        if (current == nullptr) {
+            return false;
+        }
+
+        Node* replacement = current->right;
+        if (replacement == nullptr) {
+            replacement = current->left;
+        }
+        else {
+            // Attach the left subtree below the smallest larger record.
+            Node* smallest = replacement;
+            while (smallest->left != nullptr) {
+                smallest = smallest->left;
+            }
+            smallest->left = current->left;
+        }
+
+        if (parent == nullptr) {
+            root = replacement;
+        }
+        else if (parent->left == current) {
+            parent->left = replacement;
+        }
+        else {
+            parent->right = replacement;
+        }
+
+        delete current;
+        return true;
     }
 
     void search(int id) {
@@ -144,8 +226,7 @@ public:
         else {
 
             cout << "Record found!\n";
-            cout << "ID: " << result->id << endl;
-            cout << "Name: " << result->name << endl;
+            displayRecord(result);
         }
     }
 
