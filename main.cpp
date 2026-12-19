@@ -9,15 +9,48 @@
 #include "modules/InventoryManagement.cpp"
 using namespace std;
 
+void undoLast(Stack& history, FarmManagement& management, AVLTree& crops,
+              InventoryManagement& inventory) {
+    UndoAction action;
+    if (!history.pop(action)) {
+        return;
+    }
+
+    switch (action.type) {
+        case UndoAction::RemoveFarm:
+        case UndoAction::RestoreFarm:
+        case UndoAction::RemoveField:
+        case UndoAction::RestoreField:
+            management.undo(action);
+            break;
+
+        case UndoAction::RemoveCrop:
+            crops.remove(action.id);
+            break;
+
+        case UndoAction::RestoreCrop:
+            crops.insert(action.id, action.name, action.fieldID, action.planted, action.harvest);
+            break;
+
+        case UndoAction::RemoveResource:
+        case UndoAction::RestoreResource:
+        case UndoAction::RestoreStock:
+            inventory.undo(action);
+            break;
+    }
+    cout << "Operation undone for ID " << action.id << ".\n";
+}
+
 int main() {
 
     IrrigationManagement irrigation;
     TaskManagement scheduling;
     InfrastructureManagement infrastructure;
-    FarmManagement management;
+    Stack history;
+    FarmManagement management(history);
     AVLTree crops;
-    CropManagement cropManagement;
-    InventoryManagement inventory;
+    CropManagement cropManagement(history);
+    InventoryManagement inventory(history);
 
     while (true) {
 
@@ -30,6 +63,7 @@ int main() {
         cout << "6. Farm Infrastructure\n";
         cout << "7. Searching & Sorting\n";
         cout << "8. Reports & Analytics\n";
+        cout << "9. Undo last farm, field, crop or inventory change\n";
         cout << "0. Exit\n";
         cout << "==============================\n";
 
@@ -80,6 +114,10 @@ int main() {
 
             case 8:
                 cout << "Reports & Analytics selected.\n";
+                break;
+
+            case 9:
+                undoLast(history, management, crops, inventory);
                 break;
 
             case 0:

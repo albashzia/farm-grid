@@ -3,6 +3,7 @@
 #include <string>
 #include <cmath>
 #include "../data_structures/BST.cpp"
+#include "../data_structures/stack.cpp"
 #include "../data_structures/AVLTree.cpp"
 using namespace std;
 
@@ -10,6 +11,7 @@ class FarmManagement {
 
 private:
     BST farms;
+    Stack& history;
     BST fields;
 
     bool readNumber(string prompt, int& value) {
@@ -54,6 +56,7 @@ private:
         }
         if (readText("Farm name: ", name) && readText("Location: ", location)) {
             farms.insertFarm(id, name, location);
+            history.push(UndoAction(UndoAction::RemoveFarm, id));
             cout << "Farm added successfully.\n";
         }
     }
@@ -91,10 +94,42 @@ private:
         }
 
         fields.insertField(id, name, area, farmID);
+        history.push(UndoAction(UndoAction::RemoveField, id));
         cout << "Field added successfully.\n";
     }
 
+    bool deleteRecord(BST& tree, int id, UndoAction::Type type) {
+        UndoAction action(type, id);
+        if (!tree.getRecord(id, action.name, action.location, action.area, action.farmID)) {
+            return false;
+        }
+        tree.remove(id);
+        history.push(action);
+        return true;
+    }
+
 public:
+    FarmManagement(Stack& stack) : history(stack) {}
+
+    void undo(const UndoAction& action) {
+        switch (action.type) {
+            case UndoAction::RemoveFarm:
+                farms.remove(action.id);
+                break;
+            case UndoAction::RestoreFarm:
+                farms.insertFarm(action.id, action.name, action.location);
+                break;
+            case UndoAction::RemoveField:
+                fields.remove(action.id);
+                break;
+            case UndoAction::RestoreField:
+                fields.insertField(action.id, action.name, action.area, action.farmID);
+                break;
+            default:
+                break;
+        }
+    }
+
     bool hasField(int id) {
         return fields.contains(id);
     }
@@ -156,7 +191,8 @@ public:
                         cout << "Delete this farm's fields first.\n";
                     }
                     else {
-                        cout << (farms.remove(id) ? "Farm deleted.\n" : "Farm not found.\n");
+                        bool removed = deleteRecord(farms, id, UndoAction::RestoreFarm);
+                        cout << (removed ? "Farm deleted.\n" : "Farm not found.\n");
                     }
                     break;
 
@@ -166,7 +202,8 @@ public:
                             cout << "Delete this field's crops first.\n";
                             break;
                         }
-                        cout << (fields.remove(id) ? "Field deleted.\n" : "Field not found.\n");
+                        bool removed = deleteRecord(fields, id, UndoAction::RestoreField);
+                        cout << (removed ? "Field deleted.\n" : "Field not found.\n");
                     }
                     break;
 

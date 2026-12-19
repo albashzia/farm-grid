@@ -353,6 +353,18 @@ public:
         return usesField(root, fieldID);
     }
 
+    bool getCrop(int id, string& name, int& fieldID, string& planted, string& harvest) {
+        Node* node = searchNode(root, id);
+        if (node == nullptr) {
+            return false;
+        }
+        name = node->name;
+        fieldID = node->fieldID;
+        planted = node->planted;
+        harvest = node->harvest;
+        return true;
+    }
+
     bool contains(int id) {
         return searchNode(root, id) != nullptr;
     }

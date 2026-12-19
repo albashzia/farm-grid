@@ -166,6 +166,18 @@ public:
         root = insertNode(root, field);
     }
 
+    bool getRecord(int id, string& name, string& location, double& area, int& farmID) {
+        Node* node = searchNode(root, id);
+        if (node == nullptr) {
+            return false;
+        }
+        name = node->name;
+        location = node->location;
+        area = node->area;
+        farmID = node->farmID;
+        return true;
+    }
+
     bool contains(int id) {
         return searchNode(root, id) != nullptr;
     }

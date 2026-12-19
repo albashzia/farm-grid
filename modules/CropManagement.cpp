@@ -7,6 +7,8 @@ using namespace std;
 class CropManagement {
 
 private:
+    Stack& history;
+
     bool readNumber(string prompt, int& value) {
         cout << prompt;
         string input;
@@ -84,9 +86,12 @@ private:
             return;
         }
         crops.insert(id, name, fieldID, planted, harvest);
+        history.push(UndoAction(UndoAction::RemoveCrop, id));
     }
 
 public:
+    CropManagement(Stack& stack) : history(stack) {}
+
     void menu(AVLTree& crops, FarmManagement& farms) {
         while (cin) {
             cout << "\n========== Crop Management ==========\n";
@@ -119,7 +124,14 @@ public:
 
                 case 4:
                     if (readNumber("Crop ID: ", id)) {
+                        UndoAction action(UndoAction::RestoreCrop, id);
+                        if (!crops.getCrop(id, action.name, action.fieldID,
+                                           action.planted, action.harvest)) {
+                            cout << "Record not found.\n";
+                            break;
+                        }
                         crops.remove(id);
+                        history.push(action);
                     }
                     break;
 

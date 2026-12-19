@@ -3,11 +3,13 @@
 #include <string>
 #include <cmath>
 #include <limits>
+#include "../data_structures/stack.cpp"
 using namespace std;
 
 class InventoryManagement {
 
 private:
+    Stack& history;
     struct Resource {
         int id;
         string name;
@@ -96,6 +98,7 @@ private:
             resize();
         }
         items[count++] = item;
+        history.push(UndoAction(UndoAction::RemoveResource, id));
         cout << "Resource added successfully.\n";
     }
 
@@ -138,20 +141,50 @@ private:
             cout << "Quantity change is outside the supported range.\n";
             return;
         }
+        UndoAction action(UndoAction::RestoreStock, item.id);
+        action.quantity = item.quantity;
         item.quantity = updated;
+        history.push(action);
         displayResource(item);
     }
 
-    void deleteResource(int index) {
+    void removeAt(int index) {
         for (int i = index; i < count - 1; i++) {
             items[i] = items[i + 1];
         }
         count--;
+    }
+
+    void deleteResource(int index) {
+        UndoAction action(UndoAction::RestoreResource, items[index].id);
+        action.index = index;
+        action.name = items[index].name;
+        action.quantity = items[index].quantity;
+        action.unit = items[index].unit;
+        removeAt(index);
+        history.push(action);
         cout << "Resource deleted successfully.\n";
     }
 
 public:
-    InventoryManagement() = default;
+    InventoryManagement(Stack& stack) : history(stack) {}
+
+    void undo(const UndoAction& action) {
+        if (action.type == UndoAction::RestoreResource) {
+            // Later changes have already been undone, so the deleted slot fits.
+            for (int i = count; i > action.index; i--) {
+                items[i] = items[i - 1];
+            }
+            items[action.index] = {action.id, action.name, action.quantity, action.unit};
+            count++;
+        }
+        else if (action.type == UndoAction::RemoveResource) {
+            removeAt(findResource(action.id));
+        }
+        else if (action.type == UndoAction::RestoreStock) {
+            items[findResource(action.id)].quantity = action.quantity;
+        }
+    }
     InventoryManagement(const InventoryManagement&) = delete;
     InventoryManagement& operator=(const InventoryManagement&) = delete;
 
