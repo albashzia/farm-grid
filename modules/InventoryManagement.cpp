@@ -8,8 +8,7 @@ using namespace std;
 
 class InventoryManagement {
 
-private:
-    Stack& history;
+public:
     struct Resource {
         int id;
         string name;
@@ -17,6 +16,16 @@ private:
         string unit;
     };
 
+    int size() const {
+        return count;
+    }
+
+    const Resource* records() const {
+        return items;
+    }
+
+private:
+    Stack& history;
     int capacity = 10;
     int count = 0;
     Resource* items = new Resource[capacity];
@@ -102,11 +111,13 @@ private:
         cout << "Resource added successfully.\n";
     }
 
-    void displayResource(const Resource& item) {
+public:
+    static void displayResource(const Resource& item) {
         cout << "ID: " << item.id << " | Name: " << item.name
              << " | Quantity: " << item.quantity << " " << item.unit << endl;
     }
 
+private:
     void displayInventory() {
         if (count == 0) {
             cout << "Inventory is empty.\n";

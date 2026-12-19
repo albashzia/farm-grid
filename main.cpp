@@ -6,7 +6,7 @@
 #include "modules/TaskManagement.cpp"
 #include "modules/InfrastructureManagement.cpp"
 #include "modules/CropManagement.cpp"
-#include "modules/InventoryManagement.cpp"
+#include "modules/SearchingSorting.cpp"
 using namespace std;
 
 void undoLast(Stack& history, FarmManagement& management, AVLTree& crops,
@@ -51,6 +51,7 @@ int main() {
     AVLTree crops;
     CropManagement cropManagement(history);
     InventoryManagement inventory(history);
+    SearchingSorting algorithms;
 
     while (true) {
 
@@ -109,7 +110,7 @@ int main() {
                 break;
 
             case 7:
-                cout << "Searching & Sorting selected.\n";
+                algorithms.menu(inventory);
                 break;
 
             case 8:
