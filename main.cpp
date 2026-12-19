@@ -1,12 +1,12 @@
 
 #include <iostream>
+#include <sstream>
+#include <string>
 using namespace std;
 
 int main() {
 
-    int choice;
-
-    do {
+    while (true) {
 
         cout << "\n========== FARMGRID ==========\n";
         cout << "1. Farm & Field Management\n";
@@ -21,7 +21,19 @@ int main() {
         cout << "==============================\n";
 
         cout << "Enter your choice: ";
-        cin >> choice;
+        string input;
+        if (!getline(cin, input)) {
+            break;
+        }
+
+        istringstream line(input);
+        int choice;
+        char extra;
+
+        if (!(line >> choice) || (line >> extra)) {
+            cout << "Invalid choice. Try again.\n";
+            continue;
+        }
 
         switch (choice) {
 
@@ -59,13 +71,13 @@ int main() {
 
             case 0:
                 cout << "Exiting FarmGrid. Goodbye!\n";
-                break;
+                return 0;
 
             default:
                 cout << "Invalid choice. Try again.\n";
         }
 
-    } while (choice != 0);
+    }
 
     return 0;
 }
