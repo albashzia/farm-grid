@@ -6,6 +6,7 @@
 #include "modules/TaskManagement.cpp"
 #include "modules/InfrastructureManagement.cpp"
 #include "modules/CropManagement.cpp"
+#include "modules/InventoryManagement.cpp"
 using namespace std;
 
 int main() {
@@ -16,6 +17,7 @@ int main() {
     FarmManagement management;
     AVLTree crops;
     CropManagement cropManagement;
+    InventoryManagement inventory;
 
     while (true) {
 
@@ -57,7 +59,7 @@ int main() {
                 break;
 
             case 3:
-                cout << "Resource & Inventory Management selected.\n";
+                inventory.menu();
                 break;
 
             case 4:
