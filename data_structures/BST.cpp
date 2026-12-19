@@ -123,6 +123,20 @@ private:
         cout << current->id << " ";
     }
 
+    int countNodes(const Node* node) const {
+        if (node == nullptr) {
+            return 0;
+        }
+        return 1 + countNodes(node->left) + countNodes(node->right);
+    }
+
+    double sumArea(const Node* node) const {
+        if (node == nullptr) {
+            return 0;
+        }
+        return node->area + sumArea(node->left) + sumArea(node->right);
+    }
+
     void destroyTree(Node* current) {
 
         if (current == nullptr) {
@@ -136,6 +150,13 @@ private:
     }
 
 public:
+    int size() const {
+        return countNodes(root);
+    }
+
+    double totalArea() const {
+        return sumArea(root);
+    }
 
     BST() {
         root = nullptr;

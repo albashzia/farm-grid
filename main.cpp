@@ -2,11 +2,7 @@
 #include <iostream>
 #include <sstream>
 #include <string>
-#include "modules/IrrigationManagement.cpp"
-#include "modules/TaskManagement.cpp"
-#include "modules/InfrastructureManagement.cpp"
-#include "modules/CropManagement.cpp"
-#include "modules/SearchingSorting.cpp"
+#include "modules/Reports.cpp"
 using namespace std;
 
 void undoLast(Stack& history, FarmManagement& management, AVLTree& crops,
@@ -52,6 +48,7 @@ int main() {
     CropManagement cropManagement(history);
     InventoryManagement inventory(history);
     SearchingSorting algorithms;
+    Reports reports;
 
     while (true) {
 
@@ -114,7 +111,8 @@ int main() {
                 break;
 
             case 8:
-                cout << "Reports & Analytics selected.\n";
+                reports.menu(management, crops, inventory, irrigation.pendingRequests(),
+                             scheduling.pendingTasks(), infrastructure.graph());
                 break;
 
             case 9:

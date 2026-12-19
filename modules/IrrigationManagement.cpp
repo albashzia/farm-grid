@@ -32,6 +32,10 @@ private:
     }
 
 public:
+    const IrrigationQueue& pendingRequests() const {
+        return requests;
+    }
+
     void menu() {
 
         while (cin) {

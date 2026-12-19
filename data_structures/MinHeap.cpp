@@ -107,12 +107,12 @@ public:
         delete[] heap;
     }
 
-    bool isEmpty() {
+    bool isEmpty() const {
 
         return heapSize == 0;
     }
 
-    int size() {
+    int size() const {
 
         return heapSize;
     }
@@ -141,7 +141,7 @@ public:
         cout << "Task added successfully.\n";
     }
 
-    void peek() {
+    void peek() const {
 
         if (isEmpty()) {
             cout << "No pending tasks.\n";
@@ -177,7 +177,7 @@ public:
         }
     }
 
-    void display() {
+    void display() const {
 
         if (isEmpty()) {
             cout << "No pending tasks.\n";

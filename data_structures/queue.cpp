@@ -22,7 +22,7 @@ public:
         count = 0;
     }
 
-    bool isEmpty() {
+    bool isEmpty() const {
         return count == 0;
     }
 
@@ -61,7 +61,7 @@ public:
         count--;
     }
 
-    string peek() {
+    string peek() const {
 
         if (isEmpty()) {
             return "";
@@ -70,7 +70,7 @@ public:
         return requests[front];
     }
 
-    void display() {
+    void display() const {
 
         if (isEmpty()) {
             cout << "No pending irrigation requests.\n";
@@ -88,7 +88,7 @@ public:
         }
     }
 
-    int size() {
+    int size() const {
         return count;
     }
 };

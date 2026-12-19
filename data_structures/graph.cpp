@@ -35,6 +35,21 @@ private:
     }
 
 public:
+    int locationCount() const {
+        return vertexCount;
+    }
+
+    int connectionCount() const {
+        int count = 0;
+        for (int i = 0; i < vertexCount; i++) {
+            for (int j = i + 1; j < vertexCount; j++) {
+                if (adj[i][j] > 0) {
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
 
     Graph() {
 

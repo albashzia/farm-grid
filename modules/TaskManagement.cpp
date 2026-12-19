@@ -60,6 +60,10 @@ private:
     }
 
 public:
+    const MinHeap& pendingTasks() const {
+        return tasks;
+    }
+
     void menu() {
 
         while (cin) {

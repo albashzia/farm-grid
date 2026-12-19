@@ -109,6 +109,18 @@ private:
     }
 
 public:
+    int farmCount() const {
+        return farms.size();
+    }
+
+    int fieldCount() const {
+        return fields.size();
+    }
+
+    double totalArea() const {
+        return fields.totalArea();
+    }
+
     FarmManagement(Stack& stack) : history(stack) {}
 
     void undo(const UndoAction& action) {

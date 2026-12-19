@@ -275,7 +275,14 @@ private:
                usesField(node->left, fieldID) || usesField(node->right, fieldID);
     }
 
-    void displayRecord(Node* node) {
+    int countNodes(const Node* node) const {
+        if (node == nullptr) {
+            return 0;
+        }
+        return 1 + countNodes(node->left) + countNodes(node->right);
+    }
+
+    void displayRecord(const Node* node) const {
         cout << node->id << " - " << node->name;
         if (!node->planted.empty()) {
             cout << " | Field ID: " << node->fieldID
@@ -285,7 +292,7 @@ private:
         cout << endl;
     }
 
-    void inorderTraversal(Node* node) {
+    void inorderTraversal(const Node* node) const {
 
         if (node == nullptr) {
             return;
@@ -411,7 +418,11 @@ public:
         cout << "Record deleted successfully.\n";
     }
 
-    void inorder() {
+    int size() const {
+        return countNodes(root);
+    }
+
+    void inorder() const {
         if (root == nullptr) {
             cout << "No records available.\n";
             return;

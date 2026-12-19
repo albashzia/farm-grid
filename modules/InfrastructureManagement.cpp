@@ -63,6 +63,10 @@ private:
     }
 
 public:
+    const Graph& graph() const {
+        return farm;
+    }
+
     void menu() {
 
         while (cin) {
