@@ -2,9 +2,12 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include "modules/IrrigationManagement.cpp"
 using namespace std;
 
 int main() {
+
+    IrrigationManagement irrigation;
 
     while (true) {
 
@@ -50,7 +53,7 @@ int main() {
                 break;
 
             case 4:
-                cout << "Irrigation Management selected.\n";
+                irrigation.menu();
                 break;
 
             case 5:
