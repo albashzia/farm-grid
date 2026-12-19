@@ -1,5 +1,6 @@
 
 #include <iostream>
+#include <limits>
 #include <string>
 using namespace std;
 
@@ -8,7 +9,7 @@ class Graph {
 private:
 
     static const int MAX = 20;
-    static const int INF = 999999;
+    static const long long INF = numeric_limits<long long>::max();
 
     int adj[MAX][MAX];
 
@@ -108,6 +109,11 @@ public:
 
         if (u == -1 || v == -1) {
             cout << "Location not found.\n";
+            return;
+        }
+
+        if (adj[u][v] == 0) {
+            cout << "Connection not found.\n";
             return;
         }
 
@@ -215,7 +221,7 @@ public:
             return;
         }
 
-        int distance[MAX];
+        long long distance[MAX];
 
         bool processed[MAX] = {false};
 
@@ -231,7 +237,7 @@ public:
 
         for (int count = 0; count < vertexCount; count++) {
 
-            int minDistance = INF;
+            long long minDistance = INF;
             int u = -1;
 
             for (int i = 0; i < vertexCount; i++) {

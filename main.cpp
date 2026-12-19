@@ -4,12 +4,14 @@
 #include <string>
 #include "modules/IrrigationManagement.cpp"
 #include "modules/TaskManagement.cpp"
+#include "modules/InfrastructureManagement.cpp"
 using namespace std;
 
 int main() {
 
     IrrigationManagement irrigation;
     TaskManagement scheduling;
+    InfrastructureManagement infrastructure;
 
     while (true) {
 
@@ -63,7 +65,7 @@ int main() {
                 break;
 
             case 6:
-                cout << "Farm Infrastructure selected.\n";
+                infrastructure.menu();
                 break;
 
             case 7:
