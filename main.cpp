@@ -5,7 +5,7 @@
 #include "modules/IrrigationManagement.cpp"
 #include "modules/TaskManagement.cpp"
 #include "modules/InfrastructureManagement.cpp"
-#include "modules/FarmManagement.cpp"
+#include "modules/CropManagement.cpp"
 using namespace std;
 
 int main() {
@@ -14,6 +14,8 @@ int main() {
     TaskManagement scheduling;
     InfrastructureManagement infrastructure;
     FarmManagement management;
+    AVLTree crops;
+    CropManagement cropManagement;
 
     while (true) {
 
@@ -47,11 +49,11 @@ int main() {
         switch (choice) {
 
             case 1:
-                management.menu();
+                management.menu(crops);
                 break;
 
             case 2:
-                cout << "Crop Management selected.\n";
+                cropManagement.menu(crops, management);
                 break;
 
             case 3:

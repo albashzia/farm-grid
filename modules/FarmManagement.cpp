@@ -3,6 +3,7 @@
 #include <string>
 #include <cmath>
 #include "../data_structures/BST.cpp"
+#include "../data_structures/AVLTree.cpp"
 using namespace std;
 
 class FarmManagement {
@@ -94,7 +95,11 @@ private:
     }
 
 public:
-    void menu() {
+    bool hasField(int id) {
+        return fields.contains(id);
+    }
+
+    void menu(AVLTree& crops) {
 
         while (cin) {
             cout << "\n========== Farm & Field Management ==========\n";
@@ -157,6 +162,10 @@ public:
 
                 case 8:
                     if (readNumber("Field ID: ", id)) {
+                        if (crops.usesField(id)) {
+                            cout << "Delete this field's crops first.\n";
+                            break;
+                        }
                         cout << (fields.remove(id) ? "Field deleted.\n" : "Field not found.\n");
                     }
                     break;

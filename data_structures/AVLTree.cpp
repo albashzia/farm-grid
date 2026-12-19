@@ -10,6 +10,9 @@ private:
     struct Node {
         int id;
         string name;
+        int fieldID = 0;
+        string planted;
+        string harvest;
 
         int height;
 
@@ -194,6 +197,9 @@ private:
 
                 node->id = successor->id;
                 node->name = successor->name;
+                node->fieldID = successor->fieldID;
+                node->planted = successor->planted;
+                node->harvest = successor->harvest;
 
                 node->right = deleteNode(
                     node->right,
@@ -261,6 +267,24 @@ private:
         return searchNode(node->right, id);
     }
 
+    bool usesField(Node* node, int fieldID) {
+        if (node == nullptr) {
+            return false;
+        }
+        return (!node->planted.empty() && node->fieldID == fieldID) ||
+               usesField(node->left, fieldID) || usesField(node->right, fieldID);
+    }
+
+    void displayRecord(Node* node) {
+        cout << node->id << " - " << node->name;
+        if (!node->planted.empty()) {
+            cout << " | Field ID: " << node->fieldID
+                 << " | Planted: " << node->planted
+                 << " | Expected harvest: " << node->harvest;
+        }
+        cout << endl;
+    }
+
     void inorderTraversal(Node* node) {
 
         if (node == nullptr) {
@@ -269,8 +293,7 @@ private:
 
         inorderTraversal(node->left);
 
-        cout << node->id << " - "
-             << node->name << endl;
+        displayRecord(node);
 
         inorderTraversal(node->right);
     }
@@ -323,7 +346,19 @@ public:
         destroyTree(root);
     }
 
-    void insert(int id, string name) {
+    AVLTree(const AVLTree&) = delete;
+    AVLTree& operator=(const AVLTree&) = delete;
+
+    bool usesField(int fieldID) {
+        return usesField(root, fieldID);
+    }
+
+    bool contains(int id) {
+        return searchNode(root, id) != nullptr;
+    }
+
+    void insert(int id, string name, int fieldID = 0,
+                string planted = "", string harvest = "") {
 
         if (searchNode(root, id) != nullptr) {
             cout << "Duplicate record ID.\n";
@@ -331,6 +366,10 @@ public:
         }
 
         root = insertNode(root, id, name);
+        Node* record = searchNode(root, id);
+        record->fieldID = fieldID;
+        record->planted = planted;
+        record->harvest = harvest;
 
         cout << "AVL insertion completed.\n";
     }
@@ -343,9 +382,8 @@ public:
             cout << "Record not found.\n";
         }
         else {
-            cout << "Record found: "
-                 << result->id << " - "
-                 << result->name << endl;
+            cout << "Record found: ";
+            displayRecord(result);
         }
     }
 
@@ -362,6 +400,10 @@ public:
     }
 
     void inorder() {
+        if (root == nullptr) {
+            cout << "No records available.\n";
+            return;
+        }
         cout << "\nAVL Inorder Traversal:\n";
         inorderTraversal(root);
     }
